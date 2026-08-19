@@ -182,7 +182,8 @@ resource-share-site/
 |------|------|------|----------|
 | `user.go` | `User` | `users` | 用户基本信息、角色、状态、积分、邀请关系 |
 | `category.go` | `Category` | `categories` | 多级分类树 |
-| `resource.go` | `Resource` | `resources` | 资源元数据、审核状态、积分价格 |
+| `resource.go` | `Resource` | `resources` | 影视资源元数据、豆瓣/IMDB/TMDB 信息、审核状态 |
+| `resource_link.go` | `ResourceLink` | `resource_links` | 影视资源下载链接（磁力/电驴/网盘等） |
 | `comment.go` | `Comment` | `comments` | 资源评论与嵌套回复 |
 | `article.go` | `Article` / `ArticleComment` | `articles` / `article_comments` | 文章博客与文章评论 |
 | `invitation.go` | `Invitation` | `invitations` | 邀请码与邀请记录 |
@@ -203,6 +204,18 @@ pending / approved / rejected
 
 // ResourceSource
 manual / user / crawler / excel
+
+// MediaType（影视资源类型）
+movie / tv / anime / documentary / concert
+
+// LinkType（下载链接类型）
+magnet / ed2k / thunder / baidu / aliyun / quark / xunlei / 115 / other
+
+// LinkSource（链接来源）
+user / crawler / admin
+
+// LinkStatus（链接状态）
+active / dead / reported / banned
 
 // CommentStatus
 pending / approved / rejected
@@ -256,9 +269,14 @@ Category
 
 Resource
 ├── N:1 Category
-├── N:1 User (上传者)
-├── N:1 User (审核者)
+├── N:1 User（上传者）
+├── N:1 User（审核者）
+├── 1:N ResourceLink      (MovieID)
 └── 1:N Comment           (ResourceID)
+
+ResourceLink
+├── N:1 Resource          (MovieID)
+└── 可按 douban_id / imdb_id / tmdb_id 查询
 
 Comment / ArticleComment
 ├── N:1 User
