@@ -41,6 +41,7 @@ func AutoMigrate(db *gorm.DB) error {
 
 		// 资源系统
 		&model.Resource{},
+		&model.ResourceLink{},
 		&model.Comment{},
 
 		// 邀请系统
@@ -187,6 +188,7 @@ func RollbackMigrations(db *gorm.DB) error {
 		"sessions",
 		"categories",
 		"resources",
+		"resource_links",
 		"comments",
 		"invitations",
 		"points_rules",
